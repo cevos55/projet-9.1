@@ -1,0 +1,70 @@
+<!-- Application TODO List -->
+<div class="app-container">
+  <header class="app-header">
+    <h1>TODO List App</h1>
+    <p>Gérez vos tâches avec Angular 17</p>
+  </header>
+
+  <!-- Composant principal de la TODO List -->
+  <app-todo-list></app-todo-list>
+
+  <footer class="app-footer">
+    <p>Développé avec Angular 17 • Tests avec Jasmine & Cypress</p>
+  </footer>
+</div>
+
+<style>
+  .app-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .app-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+  }
+
+  .app-header h1 {
+    font-size: 3rem;
+    font-weight: 300;
+    margin: 0 0 10px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .app-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin: 0;
+  }
+
+  .app-footer {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 40px;
+    font-size: 0.9rem;
+  }
+
+  .app-footer p {
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .app-container {
+      padding: 10px;
+    }
+
+    .app-header h1 {
+      font-size: 2rem;
+    }
+
+    .app-header p {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+
+<router-outlet />

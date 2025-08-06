@@ -1,0 +1,544 @@
+/* Styles pour l'application TODO */
+.todo-app {
+  background: rgba(255, 255, 255, 0.95);
+  margin: 130px auto 40px auto;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12),
+              0 2px 8px rgba(0, 0, 0, 0.08);
+  max-width: 600px;
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* En-tête */
+.header {
+  padding: 30px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.3;
+}
+
+.header h1 {
+  font-size: 80px;
+  font-weight: 100;
+  text-align: center;
+  color: white;
+  -webkit-text-rendering: optimizeLegibility;
+  -moz-text-rendering: optimizeLegibility;
+  text-rendering: optimizeLegibility;
+  margin: 0 0 10px 0;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.header .subtitle {
+  font-size: 18px;
+  margin-top: 5px;
+  opacity: 0.9;
+  font-weight: 300;
+  position: relative;
+  z-index: 1;
+}
+
+/* Conteneur d'input */
+.input-container {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.new-todo {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  font-size: 18px;
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1.4em;
+  border: none;
+  color: #333;
+  padding: 20px 20px;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  background: white;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.new-todo:focus {
+  outline: none;
+  border-bottom-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+  background: #fafafa;
+}
+
+.new-todo.error {
+  border-bottom-color: #e74c3c;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+  background: #fef5f5;
+}
+
+.new-todo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.new-todo::placeholder {
+  font-style: italic;
+  font-weight: 300;
+  color: #999;
+}
+
+/* Indicateur de chargement */
+.loading-spinner {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Compteur de caractères */
+.character-count {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #666;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.character-count.warning {
+  color: #f39c12;
+  font-weight: bold;
+}
+
+.character-count.limit {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* Message d'erreur */
+.error-message {
+  background: #e74c3c;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-top: 10px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section principale */
+.main {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid #e6e6e6;
+}
+
+/* Container pour la checkbox "Tout cocher" */
+.toggle-all-container {
+  padding: 15px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+}
+
+/* Checkbox cachée */
+.toggle-all-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Label personnalisé */
+.toggle-all-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  gap: 12px;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.toggle-all-label:hover {
+  color: #667eea;
+}
+
+/* Checkbox personnalisée */
+.checkbox-custom {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.checkbox-custom:hover {
+  border-color: #667eea;
+  transform: scale(1.05);
+}
+
+/* État coché */
+.toggle-all-checkbox:checked + .toggle-all-label .checkbox-custom {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+}
+
+.toggle-all-checkbox:checked + .toggle-all-label .checkbox-custom::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Texte du label */
+.label-text {
+  font-weight: 500;
+}
+
+/* Liste des todos */
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.todo-item {
+  position: relative;
+  font-size: 18px;
+  border-bottom: 1px solid #f0f0f0;
+  background: white;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background: #fafafa;
+  transform: translateX(2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.todo-item.completed {
+  background: #f8f9fa;
+  opacity: 0.7;
+}
+
+.todo-item.completed .todo-text {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.todo-item .view {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  position: relative;
+  width: 100%;
+  gap: 15px;
+}
+
+/* Checkbox personnalisée moderne */
+.todo-item .toggle {
+  position: absolute;
+  opacity: 0.01; /* Très légèrement visible pour Cypress */
+  cursor: pointer;
+  height: 24px;
+  width: 24px;
+  z-index: 2;
+  left: 0;
+  top: 0;
+}
+
+.checkbox-label {
+  position: relative;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  background: white;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.checkbox-label:hover {
+  border-color: #667eea;
+  transform: scale(1.1);
+}
+
+.todo-item .toggle:checked + .checkbox-label {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+}
+
+.todo-item .toggle:checked + .checkbox-label::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Texte de la todo */
+.todo-text {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  word-break: break-word;
+}
+
+.todo-text.completed-text {
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* Bouton de suppression moderne */
+.destroy {
+  opacity: 0;
+  visibility: hidden;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #ff6b6b;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.destroy:hover {
+  background: #ff5252;
+  transform: scale(1.1);
+}
+
+.destroy:active {
+  transform: scale(0.95);
+}
+
+.todo-item:hover .destroy {
+  opacity: 1;
+  visibility: visible;
+}
+
+.destroy svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* État vide */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #777;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin: 0 0 10px 0;
+}
+
+.empty-subtitle {
+  font-size: 14px;
+  color: #999;
+}
+
+/* Footer */
+.footer {
+  color: #666;
+  padding: 15px 20px;
+  min-height: 50px;
+  text-align: center;
+  border-top: 1px solid #f0f0f0;
+  background: linear-gradient(to bottom, #fafafa, #f5f5f5);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 14px;
+}
+
+.todo-count {
+  float: left;
+  text-align: left;
+}
+
+.todo-count strong {
+  font-weight: 300;
+}
+
+.filters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 5px;
+}
+
+.filters li a {
+  color: #666;
+  margin: 2px;
+  padding: 8px 16px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filters li a:hover {
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.filters li a.active {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.clear-completed {
+  position: relative;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  background: #ff6b6b;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.clear-completed:hover {
+  background: #ff5252;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+}
+
+.stats {
+  font-size: 12px;
+  color: #999;
+  display: flex;
+  gap: 15px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .todo-app {
+    margin: 20px;
+  }
+
+  .header h1 {
+    font-size: 60px;
+  }
+
+  .new-todo {
+    font-size: 18px;
+    padding: 12px 12px 12px 45px;
+  }
+
+  .todo-item {
+    font-size: 18px;
+  }
+
+  .footer {
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+  }
+
+  .filters {
+    order: 2;
+  }
+
+  .clear-completed {
+    order: 3;
+  }
+}

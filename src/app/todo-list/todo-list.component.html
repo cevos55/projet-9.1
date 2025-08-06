@@ -1,0 +1,173 @@
+<div class="todo-app">
+  <!-- En-tête de l'application -->
+  <header class="header">
+    <h1>TODO List App</h1>
+    <p class="subtitle">Gérez vos tâches avec Angular 17</p>
+
+    <!-- Formulaire d'ajout de todo -->
+    <div class="input-container">
+      <input
+        data-cy="todo-input"
+        type="text"
+        class="new-todo"
+        [class.error]="errorMessage"
+        placeholder="Que devez-vous faire ?"
+        [(ngModel)]="newTodoText"
+        (keydown)="onKeyDown($event)"
+        [disabled]="isLoading"
+        maxlength="200"
+        autocomplete="off"
+      />
+
+      <!-- Indicateur de chargement -->
+      <div *ngIf="isLoading" class="loading-spinner" data-cy="loading-spinner">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Compteur de caractères -->
+      <div
+        *ngIf="newTodoText.length > 0"
+        class="character-count"
+        [class.warning]="isApproachingLimit"
+        [class.limit]="isAtLimit"
+        data-cy="character-count"
+      >
+        {{ newTodoText.length }}/200
+      </div>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div *ngIf="errorMessage" class="error-message" data-cy="error-message">
+      {{ errorMessage }}
+    </div>
+  </header>
+
+  <!-- Section principale avec la liste des todos -->
+  <section class="main" *ngIf="totalTodosCount > 0">
+    <!-- Checkbox pour tout sélectionner/désélectionner -->
+    <div class="toggle-all-container">
+      <input
+        data-cy="toggle-all"
+        id="toggle-all"
+        class="toggle-all-checkbox"
+        type="checkbox"
+        [checked]="activeTodosCount === 0 && totalTodosCount > 0"
+        (change)="toggleAllTodos()"
+      />
+      <label for="toggle-all" class="toggle-all-label">
+        <span class="checkbox-custom"></span>
+        <span class="label-text">
+          {{ (activeTodosCount === 0 && totalTodosCount > 0) ? 'Tout décocher' : 'Tout cocher' }}
+        </span>
+      </label>
+    </div>
+
+    <!-- Liste des todos -->
+    <ul class="todo-list">
+      <li
+        *ngFor="let todo of todos | filterTodos: currentFilter; trackBy: trackByTodoId"
+        class="todo-item"
+        [class.completed]="todo.completed"
+        data-cy="todo-item"
+      >
+        <div class="view">
+          <!-- Checkbox pour marquer comme complété -->
+          <input
+            data-cy="todo-checkbox"
+            class="toggle"
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="toggleTodo(todo)"
+            id="todo-{{ todo.id }}"
+          />
+          <label for="todo-{{ todo.id }}" class="checkbox-label"></label>
+
+          <!-- Texte de la todo -->
+          <label data-cy="todo-text" class="todo-text" [class.completed-text]="todo.completed">
+            {{ todo.text }}
+          </label>
+
+          <!-- Bouton de suppression -->
+          <button
+            data-cy="delete-button"
+            class="destroy"
+            (click)="deleteTodo(todo)"
+            [title]="'Supprimer la tâche: ' + todo.text"
+            [attr.aria-label]="'Supprimer la tâche: ' + todo.text"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Message pour liste vide -->
+  <div *ngIf="totalTodosCount === 0" class="empty-state" data-cy="empty-message">
+    <p>Aucune tâche pour le moment</p>
+    <p class="empty-subtitle">Ajoutez votre première tâche ci-dessus !</p>
+  </div>
+
+  <!-- Footer avec filtres et statistiques -->
+  <footer class="footer" *ngIf="totalTodosCount > 0">
+    <!-- Compteur de todos actives -->
+    <span class="todo-count" data-cy="active-count">
+      <strong>{{ activeTodosCount }}</strong>
+      <span> {{ activeTodosCount === 1 ? 'tâche restante' : 'tâches restantes' }}</span>
+    </span>
+
+    <!-- Filtres -->
+    <ul class="filters">
+      <li>
+        <a
+          data-cy="filter-all"
+          [class.active]="currentFilter === 'all'"
+          (click)="setFilter('all')"
+          href="#/"
+        >
+          Toutes
+        </a>
+      </li>
+      <li>
+        <a
+          data-cy="filter-active"
+          [class.active]="currentFilter === 'active'"
+          (click)="setFilter('active')"
+          href="#/active"
+        >
+          Actives
+        </a>
+      </li>
+      <li>
+        <a
+          data-cy="filter-completed"
+          [class.active]="currentFilter === 'completed'"
+          (click)="setFilter('completed')"
+          href="#/completed"
+        >
+          Terminées
+        </a>
+      </li>
+    </ul>
+
+    <!-- Bouton pour supprimer les todos complétées -->
+    <button
+      *ngIf="completedTodosCount > 0"
+      data-cy="clear-completed"
+      class="clear-completed"
+      (click)="clearCompleted()"
+    >
+      Supprimer les terminées
+    </button>
+
+    <!-- Statistiques supplémentaires -->
+    <div class="stats" *ngIf="totalTodosCount > 0">
+      <span data-cy="total-count">Total: {{ totalTodosCount }}</span>
+      <span data-cy="completed-count" *ngIf="completedTodosCount > 0">
+        Terminées: {{ completedTodosCount }}
+      </span>
+    </div>
+  </footer>
+</div>
